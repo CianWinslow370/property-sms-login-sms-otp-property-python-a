@@ -1,6 +1,6 @@
 # Property login with a verified phone
 
-Infrai gives you one api for auth and SMS. The login decision is small: send a one-time code to the tenant phone, verify it, then expose the counts a property team needs first. The account model keeps maintenance requests, tenant documents, and inspection reminders together. Success returns useful data, not just a boolean.
+The login decision is small: send a one-time code to the tenant phone, verify it, then expose the counts a property team needs first. The account model keeps maintenance requests, tenant documents, and inspection reminders together so the successful result is useful, not just a boolean.
 
 ## Run the decision test
 
@@ -23,9 +23,9 @@ PYTHONPATH=src python scripts/demo.py
 
 ## Why this shape
 
-We weighed a vendor SDK, a generic auth package, a larger property API. All added config bloat. The small client keeps the API boundary readable. `PropertyLogin` owns the business decision: phone ownership must be verified before counts are returned. Typed records stay in-memory so you can drop the example into a service with an existing database.
+The alternatives were a vendor-specific SDK, a generic authentication package, or a larger property API. The small client keeps the API boundary readable, while `PropertyLogin` owns the business decision: phone ownership must be verified before counts are returned. The typed records are deliberately in-memory so the example can be copied into a service with an existing database.
 
-The one gotcha worth keeping is operation order. Do not build the property response until `verified` is true. Otherwise a valid-looking login leaks tenant context.
+The one gotcha worth keeping is the order of operations. Do not build the property response until `verified` is true; otherwise a valid-looking login can leak tenant context.
 
 ## License
 
